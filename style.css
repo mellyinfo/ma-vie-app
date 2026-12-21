@@ -1,0 +1,240 @@
+:root{
+  --bg:#FFF3F8; --card:#FFFFFF; --ink:#5A3E5C; --soft:#9B829C; --line:#F6DCE9;
+  --pink:#FFC8DD; --lav:#DCCBF5; --mint:#C9F0DE; --peach:#FFDCC2; --blue:#CDE3FF;
+  --accent:#F48FB1;
+}
+*{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}
+html,body{min-height:100%}
+body{
+  font-family:'Quicksand','Cairo',system-ui,sans-serif;font-weight:600;color:var(--ink);
+  background:linear-gradient(180deg,#FFE3EE 0,var(--bg) 220px);
+  padding:env(safe-area-inset-top) 0 calc(88px + env(safe-area-inset-bottom));
+}
+header{
+  display:flex;align-items:center;justify-content:space-between;gap:8px;
+  padding:38px 16px 8px;max-width:560px;margin:auto;
+}
+h1{font-size:1.45rem;font-weight:700;text-align:center;flex:1;text-transform:capitalize}
+header button{
+  width:40px;height:40px;border:0;border-radius:50%;background:#fff;color:var(--ink);
+  font-size:1.5rem;font-family:inherit;box-shadow:0 2px 0 var(--line);
+}
+header button[hidden]{display:none}
+main{max-width:560px;margin:auto;padding:8px 16px}
+
+.hero{
+  display:flex;align-items:center;gap:16px;background:var(--card);border-radius:28px;
+  padding:16px 20px;margin-bottom:16px;border:2px solid var(--line);
+}
+.flower{width:112px;height:112px;flex:none}
+.hero .big{font-size:2rem;font-weight:700;line-height:1}
+.hero p{color:var(--soft);font-size:.9rem;margin-top:6px}
+.bar{height:12px;border-radius:99px;background:var(--line);overflow:hidden;margin-top:10px}
+.bar i{display:block;height:100%;border-radius:99px;background:var(--accent);transition:width .4s}
+
+ul{list-style:none;padding:0;display:grid;gap:10px}
+.g{
+  display:flex;align-items:center;gap:12px;background:var(--card);border-radius:20px;
+  padding:12px 14px;border:2px solid var(--line);border-inline-start:10px solid var(--c);
+}
+.g div{flex:1;min-width:0}
+.g span{display:block;overflow-wrap:anywhere}
+.g small{color:var(--soft);font-size:.78rem}
+.chk{
+  width:32px;height:32px;flex:none;border-radius:50%;border:2.5px solid var(--c);
+  background:#fff;color:transparent;font-size:1rem;font-family:inherit;
+}
+.g.done .chk{background:var(--c);color:var(--ink)}
+.g.done span{text-decoration:line-through;color:var(--soft)}
+.del{border:0;background:none;color:var(--soft);font-size:1.4rem;width:32px;height:32px;font-family:inherit}
+.empty{text-align:center;color:var(--soft);padding:28px 12px;line-height:1.5}
+
+.dom{
+  background:var(--card);border-radius:24px;padding:16px;border:2px solid var(--line);
+  border-top:10px solid var(--c);
+}
+.dom h3{font-size:1.05rem}
+.dom p{color:var(--soft);font-size:.85rem;margin-top:4px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:340px){.grid{grid-template-columns:1fr}}
+
+#fab{
+  position:fixed;inset-inline-end:18px;bottom:calc(86px + env(safe-area-inset-bottom));
+  width:58px;height:58px;border-radius:50%;border:0;background:var(--accent);color:#fff;
+  font-size:2rem;font-family:inherit;box-shadow:0 6px 0 #E06A94;
+}
+#fab:active{transform:translateY(3px);box-shadow:0 3px 0 #E06A94}
+#fab[hidden]{display:none}
+
+nav{
+  position:fixed;left:0;right:0;bottom:0;display:flex;justify-content:space-around;
+  background:#fff;border-top:2px solid var(--line);
+  padding:8px 8px calc(8px + env(safe-area-inset-bottom));
+}
+nav button{
+  flex:1;border:0;background:none;font-size:1.3rem;font-family:inherit;color:var(--soft);
+  display:flex;flex-direction:column;align-items:center;gap:2px;padding:6px 0;border-radius:16px;
+}
+nav button span{font-size:.72rem;font-weight:700}
+nav button.on{background:var(--pink);color:var(--ink)}
+
+#sheet{position:fixed;inset:0;background:rgba(90,62,92,.35);display:flex;align-items:flex-end;z-index:5}
+#sheet[hidden]{display:none}
+.panel{
+  width:100%;max-width:560px;margin:auto;background:#fff;border-radius:28px 28px 0 0;
+  padding:20px 18px calc(20px + env(safe-area-inset-bottom));display:grid;gap:14px;
+}
+.panel h2{font-size:1.1rem}
+input{
+  font:inherit;color:var(--ink);padding:14px;border-radius:16px;border:2px solid var(--line);
+  background:var(--bg);width:100%;
+}
+input:focus,button:focus-visible{outline:3px solid var(--lav);outline-offset:2px}
+#chips{display:flex;flex-wrap:wrap;gap:8px}
+#chips button{
+  border:2px solid transparent;border-radius:99px;padding:8px 12px;font:inherit;font-size:.85rem;
+  background:var(--c);color:var(--ink);
+}
+#chips button.on{border-color:var(--ink)}
+.row{display:flex;gap:10px}
+.row button{
+  flex:1;padding:14px;border-radius:16px;border:0;font:inherit;font-weight:700;
+  background:var(--accent);color:#fff;
+}
+.row .ghost{background:var(--line);color:var(--ink)}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+
+.lang{
+  position:absolute;top:calc(8px + env(safe-area-inset-top));inset-inline-end:14px;
+  border:2px solid var(--line);background:#fff;color:var(--ink);border-radius:99px;
+  padding:4px 14px;font:inherit;font-size:.85rem;font-weight:700;z-index:2;
+}
+
+/* Étape 1 : Spirituel */
+.card{background:var(--card);border:2px solid var(--line);border-radius:24px;padding:16px;margin-bottom:14px}
+.card h3{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px;font-size:1.05rem}
+.card input+input{margin-top:8px}
+.card ul{margin-top:4px}
+.pill{font-size:.75rem;background:var(--pink);padding:4px 10px;border-radius:99px;white-space:nowrap}
+.addrow{display:flex;gap:8px;margin-top:12px}
+.addrow button{width:52px;border:0;border-radius:16px;background:var(--accent);color:#fff;font-size:1.6rem;font-family:inherit}
+.tas{text-align:center}
+.tas h3{justify-content:center}
+.tap{
+  width:190px;height:190px;border-radius:50%;border:0;margin:6px auto;display:flex;flex-direction:column;
+  align-items:center;justify-content:center;font:inherit;color:var(--ink);user-select:none;touch-action:manipulation;
+  background:radial-gradient(circle at 35% 30%,#fff,var(--lav) 55%,var(--pink));box-shadow:0 8px 0 #CDB6EE;
+}
+.tap:active{transform:translateY(5px);box-shadow:0 3px 0 #CDB6EE}
+.tap b{font-size:3.2rem;line-height:1}
+.tap small{color:var(--soft);font-size:.9rem}
+#tg{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+#tg button{border:2px solid var(--line);background:#fff;border-radius:99px;padding:8px 16px;font:inherit;color:var(--ink)}
+#tg button.on{background:var(--lav);border-color:var(--ink)}
+#tg .ghost{background:var(--line)}
+details summary{font-weight:700;cursor:pointer}
+.jr{border-top:2px dashed var(--line);margin-top:10px;padding-top:8px}
+.jr p{font-size:.9rem;margin-top:4px;overflow-wrap:anywhere}
+.dom.open{cursor:pointer}
+.dom .go{color:var(--ink);font-weight:700}
+
+/* Étape 2 : Études */
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.lbl{display:grid;gap:4px;font-size:.78rem;color:var(--soft)}
+select{
+  font:inherit;color:var(--ink);padding:14px;border-radius:16px;border:2px solid var(--line);
+  background:var(--bg);width:100%;
+}
+.btn{width:100%;margin-top:10px;padding:12px;border:0;border-radius:16px;background:var(--accent);color:#fff;font:inherit;font-weight:700}
+.note{width:76px;padding:8px;text-align:center}
+.g small{display:block}
+.pm{background:var(--mint);border-radius:28px;padding:14px;margin:12px 0}
+.pm small{color:var(--soft)}
+.pm div{font-size:3rem;font-weight:700;line-height:1.1}
+.dot{display:inline-block;width:12px;height:12px;border-radius:50%;background:var(--line);margin-inline-end:5px}
+.dot.on{background:var(--accent)}
+.jr .del{float:inline-end}
+@media(max-width:340px){.two{grid-template-columns:1fr}}
+
+/* Étape 3 : Psychologique */
+.hint{color:var(--soft);font-size:.85rem;margin-bottom:10px}
+.wx{display:flex;gap:8px}
+.wx button{flex:1;font-size:1.7rem;padding:10px 0;border-radius:18px;border:2px solid var(--line);background:#fff}
+.wx button.on{border-color:var(--ink);background:var(--c)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips button{border:2px solid var(--line);background:#fff;border-radius:99px;padding:6px 14px;font:inherit;font-size:.85rem;color:var(--ink)}
+.chips button.on{background:var(--pink);border-color:var(--ink)}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}
+.cal b{text-align:center;font-size:.72rem;color:var(--soft)}
+.cd{aspect-ratio:1;border-radius:12px;background:var(--bg);font-size:.7rem;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.1}
+.cd i{font-style:normal;font-size:.95rem}
+.cd.t{outline:2px solid var(--ink)}
+.bwrap{height:210px;display:grid;place-items:center}
+.bubble{width:180px;height:180px;border-radius:50%;transform:scale(.6);background:radial-gradient(circle at 35% 30%,#fff,var(--blue) 55%,var(--lav))}
+.brtxt{font-size:1.3rem;min-height:2rem}
+.brtxt span{color:var(--soft)}
+.g.due{align-items:flex-start}
+.g .wnote{margin-top:6px;padding:8px}
+.rr{display:grid;gap:6px;margin-top:8px}
+.rr button{border:2px solid var(--line);border-radius:14px;padding:8px;font:inherit;background:#fff;color:var(--ink)}
+.safe{text-align:center;color:var(--soft);font-size:.8rem;padding:4px 12px}
+
+/* Étape 4 : Travail */
+.sub{border:2px solid var(--line);border-inline-start:8px solid var(--c);border-radius:18px;padding:12px;margin-bottom:10px;background:#fff}
+.sub summary{display:flex;justify-content:space-between;align-items:center;gap:8px;cursor:pointer;font-weight:700}
+.sub summary small{color:var(--soft);font-weight:600;text-align:end}
+.sub .bar{margin:10px 0}
+.sub ul{margin-top:4px}
+.ghost2{margin-top:10px;border:0;background:var(--line);color:var(--ink);border-radius:14px;padding:8px 14px;font:inherit}
+.pm.w{background:var(--peach)}
+.jr .del{float:inline-end}
+
+/* Étape 5 : Self-improvement */
+textarea{font:inherit;color:var(--ink);padding:14px;border-radius:16px;border:2px solid var(--line);background:var(--bg);width:100%;min-height:120px;resize:vertical}
+textarea:focus{outline:3px solid var(--lav);outline-offset:2px}
+input[type=range]{padding:0;border:0;background:none;accent-color:var(--accent)}
+.hb{border:2px solid var(--line);border-inline-start:8px solid var(--c);border-radius:18px;padding:10px 12px;margin-bottom:10px;background:#fff}
+.hbh{display:flex;align-items:center;gap:8px}
+.hbh div{flex:1;min-width:0;overflow-wrap:anywhere}
+.hbh small{display:block;color:var(--soft)}
+.wk{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin-top:8px}
+.wk button{border:2px solid var(--line);border-radius:14px;background:#fff;padding:6px 0;font:inherit;display:flex;flex-direction:column;align-items:center;gap:4px;color:var(--soft)}
+.wk button small{font-size:.7rem}
+.wk button i{width:16px;height:16px;border-radius:50%;background:var(--line)}
+.wk button.on i{background:var(--c)}
+.wk button.t{border-color:var(--ink)}
+.radar{width:100%;max-width:300px;display:block;margin:6px auto}
+.sl{display:grid;grid-template-columns:1fr auto;gap:2px 10px;margin-top:8px;font-size:.9rem}
+.sl input{grid-column:1/-1}
+.letter{white-space:pre-wrap;background:var(--bg);border-radius:14px;padding:12px;margin-top:6px;overflow-wrap:anywhere}
+.g30{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;margin-top:10px}
+.pt{aspect-ratio:1;border-radius:50%;border:2px solid var(--line);background:#fff;font:inherit;font-size:.75rem;color:var(--soft);padding:0}
+.pt.on{background:var(--c);color:var(--ink);border-color:var(--c)}
+.pt.t{border-color:var(--ink)}
+.pt:disabled{opacity:.4}
+
+/* Étape 6 : Soin de soi */
+.card h4{font-size:.95rem;margin:14px 0 6px}
+.drops{display:flex;flex-wrap:wrap;gap:4px}
+.drop{font-size:1.6rem;border:0;background:none;filter:grayscale(1);opacity:.35;padding:2px}
+.drop.on{filter:none;opacity:1}
+.wkw{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}
+.wkd{display:flex;flex-direction:column;align-items:center;gap:2px;font-size:.66rem;background:var(--bg);border-radius:12px;padding:6px 2px;text-align:center}
+.pick{background:var(--pink);border-radius:20px;padding:14px;margin:10px 0;text-align:center;font-weight:700;overflow-wrap:anywhere}
+
+/* Étape 7 : Bilan */
+.kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:12px}
+.kpi{background:var(--bg);border-radius:16px;padding:10px 4px;text-align:center}
+.kpi b{display:block;font-size:1.4rem}
+.kpi small{color:var(--soft);font-size:.7rem}
+.heat{width:100%;display:block}
+.ev{display:flex;gap:10px;align-items:center;padding:10px 0;border-top:2px dashed var(--line);cursor:pointer}
+.ev:first-of-type{border-top:0}
+.ev .pill{margin-inline-start:auto;white-space:nowrap}
+.file{display:none}
+label.btn{display:block;text-align:center;cursor:pointer}
+.btn.soft{background:var(--line);color:var(--ink)}
+nav button span{font-size:.68rem}
+
+.legend{display:flex;flex-wrap:wrap;gap:6px 14px;margin:-6px 4px 16px;font-size:.78rem;color:var(--soft)}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-inline-end:5px}
